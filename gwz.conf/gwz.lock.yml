@@ -141,7 +141,7 @@ members:
     path: wyred-ui
     source_id: src_wyred_ui
     source_kind: git
-    commit: 7d1d80729d5d542d42fd592115124b0834c47647
+    commit: 162e86559b965b6d75c179e26d219cfdc36dfe12
     branch: main
     detached: false
     dirty: false
