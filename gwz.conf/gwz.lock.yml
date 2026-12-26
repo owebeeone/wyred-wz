@@ -15,7 +15,7 @@ members:
     path: grip-core
     source_id: src_grip_core
     source_kind: git
-    commit: 97ff6c26f12e2808cd794d2947a852d7c16e4e22
+    commit: e5febd19bbe6a3a0e605e9dd89cc96ef4dad2584
     branch: main
     detached: false
     dirty: false
