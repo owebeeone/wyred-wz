@@ -4,6 +4,18 @@
 [WyredBoardGenerationDesign.md](./WyredBoardGenerationDesign.md), and the placement part of
 Phase 2.*
 
+Status: **accepted at the frozen copy whose manifest has SHA-256
+`b2b095470ff5776e0f4ccda01fecf9cab0283384ce38ecd2a0bb3ffc17ce6c99`, after
+[WyredBoardSource-ReviewCode-3.md](./WyredBoardSource-ReviewCode-3.md) and
+[WyredBoardSource-ReviewState-3.md](./WyredBoardSource-ReviewState-3.md) reported GO; this
+accepts the process that makes the Easyduino RP2040 board from source only**. It does not
+accept the board for ordering, and no other board has been through the process.
+
+Changed since, and not reviewed: numbers in the source, and `PadVias` pads, are checked before
+anything is placed (Code R3-P3-1 and R3-P3-2, State R3-P3-3). Still open, neither blocking: State
+R3-P3-1 (a saved folder that cannot be written to is noticed only at the end) and R3-P3-2 (a
+saved folder inside the build's own work folder is deleted).
+
 ## 1. What it does
 
 One command turns wyred source into a finished KiCad board. No other board file is read.
@@ -32,7 +44,8 @@ calculates the copper fill and does the checking.
   and can be extruded for a case. Parts at an edge are placed by the side's name. Arcs stay
   arcs; other curves become short lines, within 0.005 mm.
 - **Parts are named by path**, `core/chip`, and pins as `core/chip.USB_DP` or `core/chip.10`.
-  A `Near` rule between pins that share no signal is refused, which catches most mistakes.
+  A `Near` rule between pins that share no signal is refused, which catches most mistakes. So
+  is any word that names an unknown part, pin or side, and any two words that disagree.
 - **Rules travel with blocks.** `rp2040_core("core")` brings 12 capacitor rules and those for
   the flash and crystal. A board adds only what is its own.
 - **Copper:** each inner plane carries one supply and no tracks. Pours come from the outline.
@@ -40,10 +53,22 @@ calculates the copper fill and does the checking.
   pin it reaches. Text never covers a pad, hole, part or other text.
 - **Fonts:** `"kicad"` is the default and stays editable text. `"hershey/<face>"` and a
   TrueType file are drawn as lines or shapes. A letter the font lacks is refused.
+  A pin's name is always nearest its own pin.
 - **The router is not believed.** KiCad checks each result, rejected tracks are removed and
   routed again, and loose ground copper is joined with vias. Several placements are tried.
-- **Old tracks are refused** when the source, circuit, a footprint or the factory limits
-  change (`LAYOUT_STALE`).
+- **Width is a rule.** Every piece of track has the width its signal asks for. Thinner pieces
+  need a `neck` in the source, with a length, and are then listed.
+- **`PadVias`** puts vias in a chip's ground pad before routing. They use the factory's smallest
+  hole, 0.2 mm, and are covered underneath, so little solder can run away.
+- **Checks for open connections, shorts and factory limits cannot be turned off.** Every other
+  check that is off is listed on each build, with its count and reason.
+- **The saved file is a record.** Fixed parts, placement rules and pad vias are held against the
+  source again on every build. It is refused when the circuit, placement, copper, a footprint or
+  the factory limits change (`LAYOUT_STALE`). Lettering and part values do not count.
+- **A change starts from the saved positions.** `--update-saved` first moves only the parts that
+  must move, then their neighbours, and everything only if that fails. Tracks are made anew.
+- **One result or none.** A build works in a folder of its own and puts a complete, checked result
+  in place. If it cannot finish, no earlier board or report is left to be mistaken for it.
 
 ## 3. Where the code is
 
@@ -56,14 +81,23 @@ drafts. All KiCad and router knowledge is in `wyred-kicad` (`route.py`).
 
 | Measure | Result |
 |---|---|
-| KiCad's design rule check | 0 errors, 0 unconnected, 29 warnings |
+| KiCad's design rule check | 0 errors, 0 unconnected, 35 warnings |
+| Track widths | All 25 pieces of the USB and system supply 0.5 mm, the other 486 0.2 mm. No necks |
+| Vias in the chip's ground pad | 9 |
+| Pin names nearest their own pin | 40 of 40 |
+| Checks turned off by choice | 3, hiding 26 cases: small parts close together, and screw heads over the headers |
 | Pins on the right signal | 224 of 224, read by KiCad and compared with the circuit |
-| Placements that kept every rule | 7 of 20 |
-| Of those, routed with no fault | 2 of 7. The better-placed one is saved |
+| Placements that kept every rule | 7 of 20, with the saved seed. That one is routed again |
 | Printed part numbers | 49 of 61. 12 have no room, and are listed by the build |
 
-Of the 29 warnings, 28 are printing cut off at the board edge, by a pad opening or by other
-printing. One is a narrow neck in a ground area.
+Of the 35 warnings, 28 are printing cut off at the board edge, by a pad opening or by other
+printing. Six are slivers of the 3.3 V plane between two vias. One is a via joined to a
+capacitor by a 0.2 mm track, where KiCad measures the joint as narrower.
+
+Two pin names, GP15 and GP16, sit under a screw head once the board is screwed down.
+
+The router drew tracks at the factory's minimum whenever it was stuck, because it reads that
+limit from the KiCad project. It is now given the source's narrowest width instead.
 
 Three rules made the difference between 4 to 9 loose connections and none: all test pads
 underneath, a 1.1 V area on the supply layer, and more room round the chip. Hiding the outer
@@ -81,11 +115,16 @@ reset pin on the header either.
   On a board with a notch, KiCad's check would catch a part in it; the placer would not avoid it.
 - Signals are routed one by one. Pairs with a set impedance are not supported.
 - The factory limits have not been compared with a factory's current list.
+- **No word yet keeps an area free of copper.** An ESP32-S3 module needs that under its antenna.
+- No word yet puts a part at a chosen point away from an edge.
+- Any change that affects copper routes the whole board again. Only positions are kept.
+- Only one board has been through the process.
 - Passing KiCad's checks does not show that the board works. The pin tables still need
   checking against datasheets.
 - Routing succeeds for some placements, not all, so a new board may need rules adjusted.
-- The USB pair is routed as two ordinary tracks. They are about 19 mm long and within 0.3 mm
-  of each other, but nothing enforces that.
-- `run_board_tests.py` uses saved tracks. The router itself is run only by `--update-saved`.
+- The USB pair is routed as two ordinary tracks. They are 20.1 and 19.2 mm long, 0.9 mm
+  apart, and nothing enforces that.
+- The tests use saved tracks and stand-ins for the router. The router itself is run only by
+  `--update-saved`.
 - The Hershey fonts package is MIT licensed. Whether the old letter shapes need a credit of
   their own has not been checked.

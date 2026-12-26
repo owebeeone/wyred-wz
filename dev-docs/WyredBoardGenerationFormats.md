@@ -119,7 +119,14 @@ the next build and never accepted as the answer.
 | `LAYOUT_RULE_BROKEN` | A hard rule fails on the finished board |
 | `LAYOUT_UNROUTED` | Connections left without a track. Lists them |
 | `LAYOUT_STALE` | The saved layout does not match its inputs |
-| `LAYOUT_LOOSENED` | A stronger limit was relaxed without a reason |
+| `LAYOUT_LOOSENED` | A check was relaxed without a reason, may never be relaxed, or does not exist |
+| `LAYOUT_SAVED` | The saved layout is damaged, or has other parts than the source |
+| `LAYOUT_BUSY` | Another build is using the output folder |
+
+Two optional additions to `board.json` (2026-12-26): a class may have
+`"neck": {"width": 0.25, "length": 3}`, which allows thinner pieces of track up to that length,
+and `"check_reasons": {"code": "why"}` explains entries of `checks`. In `layout.json`, a via with
+`"fixed": true` was put there by the source, and routing keeps it.
 
 Each needs a deliberately broken example that must fail on every run.
 

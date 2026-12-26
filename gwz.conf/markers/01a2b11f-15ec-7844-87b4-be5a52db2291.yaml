@@ -1,0 +1,160 @@
+schema: gwz.marker/v0
+gwz_commit_id: 01a2b11f-15ec-7844-87b4-be5a52db2291
+workspace_id: ws_default
+origin_url_hash: sha256:891eae66b7507ae69dd66254757a8cd5637eaeb0512757fc442bc6cbc790c66b
+created_at: unix-ms:1798267934219
+created_by:
+  actor_id: unknown
+root:
+  path: .
+  before_commit: 2707619e051b26c9e385ead93306778feca08ce7
+  branch: main
+selected_targets:
+- '@root'
+committed_targets:
+- '@root'
+members:
+  mem_glade_decl_ts:
+    path: glade-decl-ts
+    source_id: src_glade_decl_ts
+    source_kind: git
+    commit: a393ecb4cff3c4d66ce9a545193c2167b08e82a6
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_grip_core:
+    path: grip-core
+    source_id: src_grip_core
+    source_kind: git
+    commit: e5febd19bbe6a3a0e605e9dd89cc96ef4dad2584
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_grip_react:
+    path: grip-react
+    source_id: src_grip_react
+    source_kind: git
+    commit: c13b8a75e88e33cd8dcaf5222a06c76d4370d010
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_gryth_ui:
+    path: gryth-ui
+    source_id: src_gryth_ui
+    source_kind: git
+    commit: ca04934f46caa4a111af53adb5ddbb7e0d0468de
+    branch: glp-0006-p1s4-gryth-panels
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred:
+    path: wyred
+    source_id: src_wyred
+    source_kind: git
+    commit: e20eb2bfa5f981666a82be5b475d669406921d59
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_3d:
+    path: wyred-3d
+    source_id: src_wyred_3d
+    source_kind: git
+    commit: 77d3a792a8823f1dc81b0e3d994655165ac792f2
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_agent:
+    path: wyred-agent
+    source_id: src_wyred_agent
+    source_kind: git
+    commit: 8187b0556980675da1b7d5c36aae661836c99ff8
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_audit:
+    path: wyred-audit
+    source_id: src_wyred_audit
+    source_kind: git
+    commit: 3722d11e2d14dfd4223bd87dbcd7d21e52a79ef0
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_bench:
+    path: wyred-bench
+    source_id: src_wyred_bench
+    source_kind: git
+    commit: cca6ca914f2e904da527aad75ad9d7c063d04154
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_contract:
+    path: wyred-contract
+    source_id: src_wyred_contract
+    source_kind: git
+    commit: 63a40563cf72e60426f850c192614f419ff45769
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_docs:
+    path: wyred-docs
+    source_id: src_wyred_docs
+    source_kind: git
+    commit: 747de232c4079efb651ed1380fe8c7ee9652cb8f
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_examples:
+    path: wyred-examples
+    source_id: src_wyred_examples
+    source_kind: git
+    commit: c277db3874a142f849c23d5b38d3bff87aafe64e
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_harness:
+    path: wyred-harness
+    source_id: src_wyred_harness
+    source_kind: git
+    commit: d4cbcbdad4b689bafca3b9815c479f4017629bca
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_kicad:
+    path: wyred-kicad
+    source_id: src_wyred_kicad
+    source_kind: git
+    commit: 1f614b3bbdfcf058455ad6e7cc6082bddc172e11
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_parts:
+    path: wyred-parts
+    source_id: src_wyred_parts
+    source_kind: git
+    commit: a037a6c7a878e8f7540523b9653f9a671ed0ad32
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_ui:
+    path: wyred-ui
+    source_id: src_wyred_ui
+    source_kind: git
+    commit: bf19c276874a751e77968105e38b5acc307c0170
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
