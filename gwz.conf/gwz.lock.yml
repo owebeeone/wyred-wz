@@ -47,6 +47,15 @@ members:
     detached: false
     dirty: false
     materialized: true
+  mem_wyred_3d:
+    path: wyred-3d
+    source_id: src_wyred_3d
+    source_kind: git
+    commit: fcb03862f316a6e0deb1a4bcb07048e493c9e33d
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
   mem_wyred_agent:
     path: wyred-agent
     source_id: src_wyred_agent
