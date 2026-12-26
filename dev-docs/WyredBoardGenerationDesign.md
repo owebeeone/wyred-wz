@@ -5,6 +5,9 @@
 [WyredBoardGenerationFormats.md](./WyredBoardGenerationFormats.md). No product code is
 built. The code samples are sketches to react to, not a settled syntax.*
 
+*Later the same day: built for the RP2040 board. What exists, with its results, is in
+[WyredBoardSourceDesign.md](./WyredBoardSourceDesign.md). This document keeps the wider plan.*
+
 ## 1. Goal
 
 Everything needed to make a board is written in wyred source. One general process turns
