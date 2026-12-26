@@ -79,3 +79,29 @@ and power ratings. The capacitors' voltage ratings can be read from the same pag
 `wyred-parts` keeps facts and where each came from, not the files. Datasheets are copyrighted, so
 the files stay in a local folder outside git. Each record should name the document, its
 revision and its web address.
+
+## 5. Files for the C5 and S31 boards
+
+| File | What | Version | Source | Size |
+|---|---|---|---|---|
+| `espressif-esp32-c5.pdf` | ESP32-C5 chip datasheet | v1.5 | [documentation.espressif.com](https://documentation.espressif.com/esp32-c5_datasheet_en.pdf) | 0.84 MB |
+| `espressif-esp32-c5-wroom-1.pdf` | C5-WROOM-1 module datasheet | v1.3 | [documentation.espressif.com](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf) | 1.60 MB |
+| `espressif-hardware-design-esp32-c5.pdf` | C5 hardware design guide | 2026-12-14 | [docs.espressif.com](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/esp-hardware-design-guidelines-en-master-esp32c5.pdf) | 2.73 MB |
+| `espressif-esp32-c5-devkitc-1-schematic.pdf` | C5-DevKitC-1 schematic | V1.2 | [dl.espressif.com](https://dl.espressif.com/dl/schematics/SCH_ESP32-C5-DevkitC-1_V1.2_20250211.pdf) | 0.24 MB |
+| `espressif-esp32-s31.pdf` | ESP32-S31 chip datasheet | pre-release v0.6 | [documentation.espressif.com](https://documentation.espressif.com/esp32-s31_datasheet_en.pdf) | 1.77 MB |
+| `espressif-esp32-s31-wroom-1.pdf` | S31-WROOM-1 module datasheet | pre-release v0.5 | [documentation.espressif.com](https://documentation.espressif.com/esp32-s31-wroom-1_wroom-1u_datasheet_en.pdf) | 2.99 MB |
+| `espressif-hardware-design-esp32-s31.pdf` | S31 hardware design guide | 2026-12-14 | [docs.espressif.com](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s31/esp-hardware-design-guidelines-en-master-esp32s31.pdf) | 2.26 MB |
+| `espressif-esp32-s31-function-coreboard-1-schematic.pdf` | S31 CoreBoard-1 schematic (WROOM-3 module) | V1.0 | [dl.espressif.com](https://dl.espressif.com/schematics/esp32-s31-function-coreboard-1-schematics.pdf) | 1.00 MB |
+
+**Total: 8 files, 13.4 MB, downloaded 2026-12-26.**
+
+Three more, for the parts both boards share:
+
+| File | What | Version | Source | Size |
+|---|---|---|---|---|
+| `ti-tlv62569.pdf` | TI TLV62569 switching regulator | SLVSDG1C | [ti.com](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) | 1.36 MB |
+| `sunlord-wpn252012h.pdf` | Sunlord WPN252012H coils | WPN09150000 rev 01 | [e2e.ti.com](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/WPN252012H-Series.pdf) | 0.43 MB |
+| `lrc-lesd5d5.0ct1g.pdf` | LRC LESD5D5.0CT1G surge diode | Rev. O | [datasheet.lcsc.com](https://datasheet.lcsc.com/datasheet/pdf/bbbd7bdeb4524bf824625ed8cadb10d6.pdf) | 1.02 MB |
+
+**Total: 3 files, 2.8 MB, downloaded 2026-12-26.** The Sunlord copy comes from TI's forum, not from
+Sunlord. Compare it with Sunlord's own before ordering.
