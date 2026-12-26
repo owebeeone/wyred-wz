@@ -74,11 +74,11 @@ USB. On the S31, IO33 and IO34 (USB) and IO36 have no header pin.
 
 | # | Where | What | Effect | Suggested |
 |---|---|---|---|---|
-| 1 | `wyred-3d`, `wyred_3d` | Footprints of boards made from source are called `wyred:...`, which the 3D tool does not know | **Every part is a plain 1 mm box in the 3D model.** This affects the RP2040 board from source too. The generation design said this stage needed no change; that was wrong | Match the database's own names. In a trial, 26 of 30 parts then got their shape |
-| 2 | `wyred-parts` | No shape for the 0805 capacitor or the USB socket variant with solid shell joints | Four boxes per board, even after 1 | Add one shape, and name the socket's existing one |
+| 1 | `wyred-3d`, `wyred_3d` | Footprints of boards made from source are called `wyred:...`, which the 3D tool did not know, so every part was a plain 1 mm box | The model was useless for checking a case. The generation design said this stage needed no change; that was wrong | **Fixed afterwards.** All 30 parts of each ESP32 board have their shape, and 46 of 47 on the RP2040 |
+| 2 | `wyred-parts` | No shape for the 0805 capacitor or the USB socket variant with solid shell joints | Four boxes per board, even after 1 | **Fixed afterwards.** Left: the RP2040's flash chip. KiCad's model of it is 1.6 x 2.05 mm, the part 2 x 3 mm, so our size check would refuse a correct shape |
 | 3 | `wyred-kicad`, `scene.py` | Two 3D exports into one folder at the same time break each other, because KiCad uses a fixed temporary name | An error, or a damaged file | Export in a temporary folder |
 | 4 | `wyred_layout`, part numbers | Numbers have gaps (C1 to C4, then C13) | Looks odd; not wrong | Number the parts per board |
 | 5 | `wyred_layout`, lettering | No room for the numbers of 8 parts on the C5 and 2 on the S31 | Harder to inspect by hand | Smaller lettering, or a printed drawing |
 
-None of these blocks the two circuit boards. The first two block "the level of detail of the RP2040
-model" for any board made from source.
+None of these blocks the two circuit boards. 1 and 2 were fixed at the user's request on
+26 December 2026. The gate now fails if a part of either board has no shape.

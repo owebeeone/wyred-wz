@@ -165,7 +165,7 @@ board's source, and the build must say so when the parts do not fit (R11).
 | **`wyred-layout`** (new) | Stages 3, 4, 6, and running the whole process | Does not exist |
 | `wyred-kicad` | Stages 5, 7, 9 | Exports the netlist and factory files. Its board builder uses invented pads |
 | `wyred-harness` | Stage 8 | Checks placement rules, but cannot yet match them to a board wyred made |
-| `wyred-3d` | The 3D model | Works. Reads the finished KiCad board, so it needs no change |
+| `wyred-3d` | The 3D model | Works. Reads the finished KiCad board. It had to learn the footprint names of boards made from source |
 
 **One new repository** is enough to begin with. All KiCad and router knowledge stays in
 `wyred-kicad`.
