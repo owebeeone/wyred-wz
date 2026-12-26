@@ -6,7 +6,7 @@ members:
     path: glade-decl-ts
     source_id: src_glade_decl_ts
     source_kind: git
-    commit: 7059c1bfbc17e1094af4e4c36164a5039a0ea0a5
+    commit: a393ecb4cff3c4d66ce9a545193c2167b08e82a6
     branch: main
     detached: false
     dirty: false
