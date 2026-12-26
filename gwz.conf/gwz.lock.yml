@@ -33,7 +33,7 @@ members:
     path: gryth-ui
     source_id: src_gryth_ui
     source_kind: git
-    commit: bffbdd035e5aa7b7b55ee0c2bf02bfb5b3004233
+    commit: ca04934f46caa4a111af53adb5ddbb7e0d0468de
     branch: glp-0006-p1s4-gryth-panels
     detached: false
     dirty: false
