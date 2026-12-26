@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wyred-3d"
+version = "0.1.0"
+description = "wyred-3d — turns any board's geometry into an AnchorSCAD model with an anchor for every part, pad, hole and edge connector."
+requires-python = ">=3.12"
+dependencies = ["anchorscad-core>=0.4.1"]
+
+[project.optional-dependencies]
+parts = ["wyred-parts[shapes]"]
+viewer = ["anchorscad[desktop]>=0.1.5"]
+
+[project.scripts]
+wyred-3d = "wyred_3d.generate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wyred_3d = ["page.html"]

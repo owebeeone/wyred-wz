@@ -6,7 +6,7 @@ members:
     path: glade-decl-ts
     source_id: src_glade_decl_ts
     source_kind: git
-    commit: 4467e310ddfba206f4e7d6f2c6ff516bbc77f007
+    commit: 7059c1bfbc17e1094af4e4c36164a5039a0ea0a5
     branch: main
     detached: false
     dirty: false
@@ -42,7 +42,7 @@ members:
     path: wyred
     source_id: src_wyred
     source_kind: git
-    commit: 82f24a3a700d2cb245fdacd471344a1832f93a14
+    commit: e20eb2bfa5f981666a82be5b475d669406921d59
     branch: main
     detached: false
     dirty: false
@@ -60,7 +60,7 @@ members:
     path: wyred-audit
     source_id: src_wyred_audit
     source_kind: git
-    commit: 60ea94a13eb9d81289346832e5e5e2ba6b018d97
+    commit: 3722d11e2d14dfd4223bd87dbcd7d21e52a79ef0
     branch: main
     detached: false
     dirty: false
@@ -69,7 +69,7 @@ members:
     path: wyred-bench
     source_id: src_wyred_bench
     source_kind: git
-    commit: a4c208e2a32090341042a15ecdc3f53fc91728a0
+    commit: cca6ca914f2e904da527aad75ad9d7c063d04154
     branch: main
     detached: false
     dirty: false
@@ -78,7 +78,7 @@ members:
     path: wyred-contract
     source_id: src_wyred_contract
     source_kind: git
-    commit: 4e859502c774c8739e946b5515fc7e7b2cd5d75b
+    commit: 63a40563cf72e60426f850c192614f419ff45769
     branch: main
     detached: false
     dirty: false
@@ -87,7 +87,7 @@ members:
     path: wyred-docs
     source_id: src_wyred_docs
     source_kind: git
-    commit: 743f6b6d0aeb9b306eb1572b388a344b000c5bd1
+    commit: 9bcc2bccb6447825b74ae6b179188d70ba39a931
     branch: main
     detached: false
     dirty: false
@@ -96,7 +96,7 @@ members:
     path: wyred-examples
     source_id: src_wyred_examples
     source_kind: git
-    commit: c9411b4f9e58c260b9285add87350716fbf14bfd
+    commit: 3d1387f6e38eb26716ee936e98906ed954bd4bae
     branch: main
     detached: false
     dirty: false
@@ -114,7 +114,7 @@ members:
     path: wyred-kicad
     source_id: src_wyred_kicad
     source_kind: git
-    commit: 6c258762018cf50061554c2d07203a373ec8a275
+    commit: 2ca6fc4301e76ec2a5b2a45c12d22bf278b98ff6
     branch: main
     detached: false
     dirty: false
@@ -123,7 +123,7 @@ members:
     path: wyred-parts
     source_id: src_wyred_parts
     source_kind: git
-    commit: be33a69bab523d48e1ab767f7b21967276ca727e
+    commit: 5b57725c3d5d6c99c8a244ed46dd9b89fd52fcbe
     branch: main
     detached: false
     dirty: false

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@TITLE@ board in 3D</title>
+<style>html,body{margin:0;height:100%;background:#1d2229;color:#dde2e9;font:14px -apple-system,"Segoe UI",sans-serif;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.bar{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{font:inherit;color:inherit;background:#2b323c;border:1px solid #48525f;border-radius:6px;padding:7px 13px}#msg{position:absolute;left:14px;bottom:12px;color:#a9b3c0}.gap{width:10px}button[aria-pressed="false"]{opacity:.5;text-decoration:line-through}</style></head><body>
+<canvas id="c"></canvas><div class="bar"><button data-v="0.7,0.9">Angle</button><button data-v="0,1.57">Top</button><button data-v="0,-1.57">Bottom</button><button data-v="0,0">Edge</button><span class="gap"></span><button data-hide="part" aria-pressed="true">Parts</button><button data-hide="soldermask" aria-pressed="true">Coating</button><button data-hide="silkscreen" aria-pressed="true">Printing</button><button data-hide="PCB" aria-pressed="true">Board</button></div><div id="msg">Loading</div>
+<script id="glb" type="text/plain">@GLB@</script><script>
+const msg=document.getElementById("msg"),cv=document.getElementById("c");
+function mul(a,b){const o=new Array(16).fill(0);for(let c=0;c<4;c++){for(let r=0;r<4;r++){for(let k=0;k<4;k++){o[c*4+r]+=a[k*4+r]*b[c*4+k];}}}return o;}
+function local(n){if(n.matrix){return n.matrix;}const [x,y,z,w]=n.rotation||[0,0,0,1],s=n.scale||[1,1,1],t=n.translation||[0,0,0];
+return [(1-2*(y*y+z*z))*s[0],2*(x*y+z*w)*s[0],2*(x*z-y*w)*s[0],0,2*(x*y-z*w)*s[1],(1-2*(x*x+z*z))*s[1],2*(y*z+x*w)*s[1],0,2*(x*z+y*w)*s[2],2*(y*z-x*w)*s[2],(1-2*(x*x+y*y))*s[2],0,t[0],t[1],t[2],1];}
+function start(){
+const raw=atob(document.getElementById("glb").textContent),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++){u[i]=raw.charCodeAt(i);}
+const dv=new DataView(u.buffer),n=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(u.subarray(20,20+n))),base=28+n;
+const gl=cv.getContext("webgl2",{antialias:true});if(!gl){msg.textContent="This browser cannot show 3D (WebGL 2 is unavailable).";return;}
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){throw Error(gl.getShaderInfoLog(x));}return x;}
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec3 a;uniform mat4 m,v,q;out vec3 e;void main(){vec4 w=v*m*vec4(a,1.);e=w.xyz;gl_Position=q*w;}`));
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec3 e;uniform vec4 k;out vec4 o;void main(){vec3 n=normalize(cross(dFdx(e),dFdy(e)));vec3 l=normalize(vec3(-.4,.7,.7));float d=max(dot(n,l),0.),s=pow(max(dot(n,normalize(l+vec3(0,0,1))),0.),30.);vec3 c=pow(k.rgb,vec3(1./2.2));o=vec4(c*(.42+.62*d)+.16*s,k.a);}`));
+gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){throw Error(gl.getProgramInfoLog(p));}gl.useProgram(p);
+const U={};for(const x of ["m","v","q","k"]){U[x]=gl.getUniformLocation(p,x);}const at=gl.getAttribLocation(p,"a");
+const bytes={5121:1,5123:2,5125:4,5126:4},draws=[],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],cache={};let tris=0;
+function prim(mi,pi){const key=mi+"/"+pi;if(cache[key]){return cache[key];}const r=j.meshes[mi].primitives[pi],vao=gl.createVertexArray();gl.bindVertexArray(vao);
+const A=j.accessors[r.attributes.POSITION],B=j.bufferViews[A.bufferView],off=base+(B.byteOffset||0)+(A.byteOffset||0),st=B.byteStride||12;
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,u.subarray(off,off+st*(A.count-1)+12),gl.STATIC_DRAW);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,3,gl.FLOAT,false,st,0);
+const I=j.accessors[r.indices],V=j.bufferViews[I.bufferView],io=base+(V.byteOffset||0)+(I.byteOffset||0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,u.subarray(io,io+I.count*bytes[I.componentType]),gl.STATIC_DRAW);
+const mat=(j.materials||[])[r.material]||{},k=(mat.pbrMetallicRoughness||{}).baseColorFactor||[.7,.7,.7,1];
+return cache[key]={vao,count:I.count,type:I.componentType,k,min:A.min,max:A.max};}
+const hidden=new Set();
+// KiCad names a layer mesh <board>_<layer>; everything else belongs to a component.
+function kindOf(N){const k=/_(copper|pad|via|silkscreen|soldermask|PCB)$/.exec((j.meshes[N.mesh]||{}).name||"");return (N.name||"=>").startsWith("=>")&&k?k[1]:"part";}
+function walk(i,m,kind){const N=j.nodes[i],w=mul(m,local(N)),k0=kind||(N.name&&!N.name.startsWith("=>")?"part":null);if(N.mesh!==undefined){j.meshes[N.mesh].primitives.forEach((_,pi)=>{const d=prim(N.mesh,pi);draws.push({d,w,kind:k0||kindOf(N)});tris+=d.count/3;
+for(let c=0;c<8;c++){const q=[0,1,2].map(a=>(c>>a&1)?d.max[a]:d.min[a]);for(let a=0;a<3;a++){const z=w[a]*q[0]+w[4+a]*q[1]+w[8+a]*q[2]+w[12+a];lo[a]=Math.min(lo[a],z);hi[a]=Math.max(hi[a],z);}}});}for(const c of N.children||[]){walk(c,w,k0);}}
+for(const r of j.scenes[j.scene||0].nodes){walk(r,[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);}
+// All copper is one mesh, so its layers are told apart by height, from the top down.
+const level=d=>(d.d.min[1]+d.d.max[1])/2*1000,layers=[];
+for(const d of draws.filter(d=>d.kind==="copper").sort((a,b)=>level(b)-level(a))){if(!layers.length||layers[layers.length-1]-level(d)>.05){layers.push(level(d));}d.kind="copper"+layers.length;}
+for(let i=layers.length;i>0;i--){const b=document.createElement("button");b.dataset.hide="copper"+i;b.setAttribute("aria-pressed","true");b.textContent="Layer "+i;document.querySelector('[data-hide="PCB"]').after(b);}
+draws.sort((a,b)=>b.d.k[3]-a.d.k[3]);
+const mid=lo.map((x,i)=>(x+hi[i])/2),R=Math.hypot(...hi.map((x,i)=>x-lo[i]))/2;let yaw=.7,pit=.9,zoom=1,px=0,py=0;
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);let queued=false;
+function draw(){queued=false;const D=devicePixelRatio||1,W=Math.round(cv.clientWidth*D),H=Math.round(cv.clientHeight*D);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}gl.viewport(0,0,W,H);gl.clearColor(.115,.133,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const as=W/H,f=3.2,dist=R*f*1.12/Math.min(1,as)/zoom,near=Math.max(dist-R*1.6,R*.02),far=dist+R*1.6,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+const rot=[cy,sp*sy,-cp*sy,0,0,cp,sp,0,sy,-sp*cy,cp*cy,0,0,0,0,1],v=mul([1,0,0,0,0,1,0,0,0,0,1,0,px,py,-dist,1],mul(rot,[1,0,0,0,0,1,0,0,0,0,1,0,-mid[0],-mid[1],-mid[2],1]));
+const q=[f/as,0,0,0,0,f,0,0,0,0,-(far+near)/(far-near),-1,0,0,-2*far*near/(far-near),0];gl.uniformMatrix4fv(U.v,false,v);gl.uniformMatrix4fv(U.q,false,q);
+for(const {d,w,kind} of draws){if(hidden.has(kind)){continue;}gl.uniformMatrix4fv(U.m,false,w);gl.uniform4fv(U.k,d.k);gl.bindVertexArray(d.vao);gl.drawElements(gl.TRIANGLES,d.count,d.type,0);}}
+function redraw(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+const pts=new Map();cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);});for(const x of ["pointerup","pointercancel"]){cv.addEventListener(x,e=>pts.delete(e.pointerId));}
+cv.addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o){return;}const dx=e.clientX-o[0],dy=e.clientY-o[1];if(pts.size===2){const other=[...pts].find(z=>z[0]!==e.pointerId)[1],a=Math.hypot(o[0]-other[0],o[1]-other[1]),b=Math.hypot(e.clientX-other[0],e.clientY-other[1]);zoom=Math.min(12,Math.max(.4,zoom*b/Math.max(a,1)));}
+else if(e.shiftKey||e.buttons===2){const s=2*R*1.12/cv.clientHeight/zoom;px+=dx*s;py-=dy*s;}else{yaw+=dx*.008;pit=Math.max(-1.57,Math.min(1.57,pit+dy*.008));}pts.set(e.pointerId,[e.clientX,e.clientY]);redraw();});
+cv.addEventListener("contextmenu",e=>e.preventDefault());cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.min(12,Math.max(.4,zoom*Math.exp(-e.deltaY*.0015)));redraw();},{passive:false});
+for(const b of document.querySelectorAll("button[data-hide]")){b.onclick=()=>{const k=b.dataset.hide,off=!hidden.has(k);if(off){hidden.add(k);}else{hidden.delete(k);}b.setAttribute("aria-pressed",String(!off));redraw();};}
+for(const b of document.querySelectorAll("button[data-v]")){b.onclick=()=>{[yaw,pit]=b.dataset.v.split(",").map(Number);zoom=1;px=py=0;redraw();};}addEventListener("resize",redraw);draw();
+msg.textContent="Drag to turn. Scroll or pinch to zoom. Shift-drag to move.";window.info={kinds:draws.reduce((a,x)=>{a[x.kind]=(a[x.kind]||0)+1;return a;},{}),draws:draws.length,tris,err:gl.getError(),size:hi.map((x,i)=>(x-lo[i])*1000)};}
+try{start();}catch(e){msg.textContent="Could not show the board: "+e.message;}
+</script></body></html>

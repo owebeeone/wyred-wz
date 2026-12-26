@@ -1,0 +1,174 @@
+schema: gwz.marker/v0
+gwz_commit_id: 01a2b06c-aa6b-7761-b2c0-df296d216d6b
+workspace_id: ws_default
+origin_url_hash: sha256:891eae66b7507ae69dd66254757a8cd5637eaeb0512757fc442bc6cbc790c66b
+created_at: unix-ms:1798256241659
+created_by:
+  actor_id: unknown
+root:
+  path: .
+  before_commit: bf6d8a66401de3bebaa31bb6f5a3bed623eb11d0
+  branch: main
+selected_targets:
+- '@root'
+- mem_wyred
+- mem_wyred_contract
+- mem_wyred_harness
+- mem_wyred_kicad
+- mem_wyred_parts
+- mem_wyred_audit
+- mem_wyred_ui
+- mem_wyred_agent
+- mem_wyred_examples
+- mem_wyred_bench
+- mem_gryth_ui
+- mem_grip_core
+- mem_grip_react
+- mem_glade_decl_ts
+- mem_wyred_docs
+committed_targets:
+- mem_wyred
+- mem_wyred_contract
+- mem_wyred_kicad
+- mem_wyred_parts
+- mem_wyred_audit
+- mem_wyred_examples
+- mem_wyred_bench
+- mem_wyred_docs
+- '@root'
+members:
+  mem_glade_decl_ts:
+    path: glade-decl-ts
+    source_id: src_glade_decl_ts
+    source_kind: git
+    commit: 7059c1bfbc17e1094af4e4c36164a5039a0ea0a5
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_grip_core:
+    path: grip-core
+    source_id: src_grip_core
+    source_kind: git
+    commit: 97ff6c26f12e2808cd794d2947a852d7c16e4e22
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_grip_react:
+    path: grip-react
+    source_id: src_grip_react
+    source_kind: git
+    commit: c13b8a75e88e33cd8dcaf5222a06c76d4370d010
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_gryth_ui:
+    path: gryth-ui
+    source_id: src_gryth_ui
+    source_kind: git
+    commit: bffbdd035e5aa7b7b55ee0c2bf02bfb5b3004233
+    branch: glp-0006-p1s4-gryth-panels
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred:
+    path: wyred
+    source_id: src_wyred
+    source_kind: git
+    commit: e20eb2bfa5f981666a82be5b475d669406921d59
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_agent:
+    path: wyred-agent
+    source_id: src_wyred_agent
+    source_kind: git
+    commit: 8187b0556980675da1b7d5c36aae661836c99ff8
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_audit:
+    path: wyred-audit
+    source_id: src_wyred_audit
+    source_kind: git
+    commit: 3722d11e2d14dfd4223bd87dbcd7d21e52a79ef0
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_bench:
+    path: wyred-bench
+    source_id: src_wyred_bench
+    source_kind: git
+    commit: cca6ca914f2e904da527aad75ad9d7c063d04154
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_contract:
+    path: wyred-contract
+    source_id: src_wyred_contract
+    source_kind: git
+    commit: 63a40563cf72e60426f850c192614f419ff45769
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_docs:
+    path: wyred-docs
+    source_id: src_wyred_docs
+    source_kind: git
+    commit: 9bcc2bccb6447825b74ae6b179188d70ba39a931
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_examples:
+    path: wyred-examples
+    source_id: src_wyred_examples
+    source_kind: git
+    commit: 3d1387f6e38eb26716ee936e98906ed954bd4bae
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_harness:
+    path: wyred-harness
+    source_id: src_wyred_harness
+    source_kind: git
+    commit: d4cbcbdad4b689bafca3b9815c479f4017629bca
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_kicad:
+    path: wyred-kicad
+    source_id: src_wyred_kicad
+    source_kind: git
+    commit: 2ca6fc4301e76ec2a5b2a45c12d22bf278b98ff6
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_parts:
+    path: wyred-parts
+    source_id: src_wyred_parts
+    source_kind: git
+    commit: 5b57725c3d5d6c99c8a244ed46dd9b89fd52fcbe
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
+  mem_wyred_ui:
+    path: wyred-ui
+    source_id: src_wyred_ui
+    source_kind: git
+    commit: 7d1d80729d5d542d42fd592115124b0834c47647
+    branch: main
+    detached: false
+    dirty: false
+    materialized: true
