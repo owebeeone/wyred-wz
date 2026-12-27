@@ -51,7 +51,7 @@ members:
     path: wyred-3d
     source_id: src_wyred_3d
     source_kind: git
-    commit: 4aed254235dcdcde2862d8e0e0cf02cb366a6282
+    commit: c756b9308823f6da8872aaebcc27aa669c858d66
     branch: main
     detached: false
     dirty: false
@@ -105,7 +105,7 @@ members:
     path: wyred-examples
     source_id: src_wyred_examples
     source_kind: git
-    commit: be56128bec11b298f21d7dc5d821b13f952578ae
+    commit: 8d236c2d436571e23fce7feb83b603633d338035
     branch: main
     detached: false
     dirty: false
@@ -132,7 +132,7 @@ members:
     path: wyred-parts
     source_id: src_wyred_parts
     source_kind: git
-    commit: f1165d9d408f08a85e7571bc8d916332fb3f748a
+    commit: eccbe984db1049b9683f5f099b909312e7fdd27f
     branch: main
     detached: false
     dirty: false

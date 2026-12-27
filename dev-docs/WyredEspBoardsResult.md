@@ -11,16 +11,47 @@ step 4.1. Not reviewed by anyone else, and neither board has been built. Do not 
 | Size, and antenna past the edge | 25.4 x 48 mm, 6.5 mm | 25.4 x 56 mm, 6 mm |
 | Headers | 2 x 16, in the order of Espressif's DevKitC-1 | 2 x 20, in the order of the module's edges |
 | KiCad errors / unconnected pins | 0 / 0 | 0 / 0 |
-| KiCad warnings | 10 | 9 |
-| Connected pins equal to the circuit | 126 of 126 | 154 of 154 |
+| KiCad warnings | 11 | 14 |
+| Connected pins equal to the circuit | 140 of 140 | 168 of 168 |
 
 Of the warnings, 7 on each board are the USB socket's lettering, which crosses the edge because the
-socket does. Two are touching part outlines. The C5 has one more: two parallel tracks of the same
-3.3 V signal merge with a 0.110 mm contact. Both are connected elsewhere, so nothing depends on it.
+socket does. The others are part outlines that touch each other or a solder pad, and on the S31 one
+narrow contact: a via that grazes the module's IO3 pad. A 0.2 mm track joins the two as well, so nothing
+depends on it.
 
 `run_radio_board_tests.py` builds and checks both, and is part of `run_gate.py`.
 
+### Test pads for a factory jig (added 27 December 2026)
+
+Each board has 18 bare pads on its back, 1.5 mm across, instead of the four of 0.5 mm. They are at
+the same places on both, so one jig fits both. Positions are the pad's middle in mm, from the corner
+at the left of the USB socket, seen from the top. Rows are 3.8 mm apart and columns 3.2 mm.
+
+| y \ x | 7.9 | 11.1 | 14.3 | 17.5 |
+|---|---|---|---|---|
+| 29.2 | B (IO9 / IO7) | LED (IO10 / IO35) | | |
+| 25.4 | TMS (IO2 / IO57) | TDI (IO3 / IO56) | TCK (IO4 / IO55) | TDO (IO5 / IO54) |
+| 21.6 | EN | A (IO8 / IO6) | RX | TX |
+| 17.8 | 3V3 | GND | GND | BOOT (IO28 / IO61) |
+| 14.0 | 5V (after the diode) | D- | D+ | VBUS |
+
+In brackets: the pin of the C5 / of the S31. A and B are ordinary pins: a test program drives one
+and reads the other. Do not connect a cable to the socket while the jig uses D- and D+.
+
+The chips take JTAG from USB unless a setting burnt into the chip says otherwise (C5 datasheet
+table 4-7, S31 the same), so the jig can load and debug by USB alone. The four JTAG pads are for a
+separate probe, and normally need that setting.
+
+**Two registration holes** take the jig's 2.0 mm dowel pins: 2.1 mm, bare, at (5.2, 2.2) and (20.2, 2.2)
+on both boards, with no copper within 0.45 mm. They went in without moving any other part. The jig is
+designed in [WyredTestJigDesign.md](./WyredTestJigDesign.md).
+
+`run_radio_board_tests.py` checks the holes, what each pad joins, its size, the distance to its neighbours, and
+that both boards have the same places.
+
 ## 2. The swap test
+
+*The line counts are of 26 December. The test pads added 13 lines to these files.*
 
 **Going from the C5 to the S31 took 91 lines in three new files, and no change to any tool.**
 
@@ -63,7 +94,7 @@ USB. On the S31, IO33 and IO34 (USB) and IO36 have no header pin.
 
 ## 4. Not proven
 
-- Radio range, and the USB tracks' 90 Ω. Nothing in wyred checks either.
+- Radio range, and the USB tracks' 90 Ω. The jig pads add a branch to both USB lines. Nothing in wyred checks either.
 - The regulator's stability and heat. Its layout follows TI's advice, but was not simulated.
 - The coil's datasheet came from TI's forum, not from its maker.
 - The 3.3 V supply enters the inner layer through one 0.3 mm via on the C5. That should carry the
@@ -74,11 +105,11 @@ USB. On the S31, IO33 and IO34 (USB) and IO36 have no header pin.
 
 | # | Where | What | Effect | Suggested |
 |---|---|---|---|---|
-| 1 | `wyred-3d`, `wyred_3d` | Footprints of boards made from source are called `wyred:...`, which the 3D tool did not know, so every part was a plain 1 mm box | The model was useless for checking a case. The generation design said this stage needed no change; that was wrong | **Fixed afterwards.** All 30 parts of each ESP32 board have their shape, and 46 of 47 on the RP2040 |
-| 2 | `wyred-parts` | No shape for the 0805 capacitor or the USB socket variant with solid shell joints | Four boxes per board, even after 1 | **Fixed afterwards.** Left: the RP2040's flash chip. KiCad's model of it is 1.6 x 2.05 mm, the part 2 x 3 mm, so our size check would refuse a correct shape |
+| 1 | `wyred-3d`, `wyred_3d` | Footprints of boards made from source are called `wyred:...`, which the 3D tool did not know, so every part was a plain 1 mm box | The model was useless for checking a case. The generation design said this stage needed no change; that was wrong | **Fixed afterwards.** All 30 parts of each ESP32 board have their shape, and all 47 of the RP2040 |
+| 2 | `wyred-parts` | No shape for the 0805 capacitor or the USB socket variant with solid shell joints | Four boxes per board, even after 1 | **Fixed afterwards.** So is the RP2040's flash chip: its board file shows a Texas Instruments chip of 1.6 x 2.1 mm, so the database now states that wrong size and overrules it |
 | 3 | `wyred-kicad`, `scene.py` | Two 3D exports into one folder at the same time break each other, because KiCad uses a fixed temporary name | An error, or a damaged file | Export in a temporary folder |
-| 4 | `wyred_layout`, part numbers | Numbers have gaps (C1 to C4, then C13) | Looks odd; not wrong | Number the parts per board |
-| 5 | `wyred_layout`, lettering | No room for the numbers of 8 parts on the C5 and 2 on the S31 | Harder to inspect by hand | Smaller lettering, or a printed drawing |
+| 4 | `wyred_layout`, part numbers | Numbers have gaps (C1 to C4, then C13). The test pads no longer do | Looks odd; not wrong | Number the parts per board |
+| 5 | `wyred_layout`, lettering | No room for the numbers of 11 parts on the C5 and 4 on the S31 | Harder to inspect by hand | Smaller lettering, or a printed drawing |
 
 None of these blocks the two circuit boards. 1 and 2 were fixed at the user's request on
 26 December 2026. The gate now fails if a part of either board has no shape.
